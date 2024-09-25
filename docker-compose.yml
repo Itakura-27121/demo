@@ -1,0 +1,22 @@
+services:
+  back:
+    build:
+      context: ./back
+      dockerfile: Dockerfile
+    command: 'sh /server/start.sh'
+    expose:
+      - 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./back:/server/
+
+  front:
+    build:
+      context: ./front
+    command: yarn dev
+    volumes:
+      - ./front:/app/:cached
+      - ./front/node_modules:/app/node_modules
+    ports:
+      - "5173:5173"
