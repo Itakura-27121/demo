@@ -14,10 +14,15 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "@aws-amplify/ui-vue": "^4.2.18",
+    "amazon-cognito-identity-js": "^6.3.12",
+    "aws-amplify": "^6.6.2",
+    "aws-sdk": "^2.1691.0",
+    "axios": "^1.7.7",
     "pinia": "^2.1.7",
     "vue": "^3.4.29",
     "vue-router": "^4.3.3",
-    "axios": "^1.7.7"
+    "vuex": "^4.1.0"
   },
   "devDependencies": {
     "@rushstack/eslint-patch": "^1.8.0",

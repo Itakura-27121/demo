@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import HelloWorld from '../components/HelloWorld.vue'
+import TestVue from '../components/Test.vue'
 </script>
 
 <template>
   <main>
-    <HelloWorld />
+    <TestVue />
   </main>
 </template>

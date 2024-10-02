@@ -14,6 +14,8 @@ urlpatterns = [
 
     re_path(r'^api/get/', GetTestAPI.as_view()),
 
+    path("api/details/<str:pk>", DetailAPI.as_view()),
+
     re_path(r'^users/', index, name='index'),
 
     re_path(r'^login/', Login.as_view(), name='login'), # ログイン

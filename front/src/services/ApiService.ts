@@ -5,8 +5,18 @@ class ApiService {
     return http.get("/account/api/get/");
   }
 
-  get(id: any): Promise<any> {
-    return http.get(`/api/books/${id}`);
+  getDetails(username: string): Promise<any> {
+    return http.get(`/account/api/details/${username}`);
+  }
+
+  postDetail(username: string): Promise<any> {
+    const data = {
+      'username': username,
+      'detail_name': 'test_detail',
+      'price': 1500,
+      'created_by': username,
+    }
+    return http.post(`/account/api/details/${username}`, data);
   }
 
   create(data: any): Promise<any> {

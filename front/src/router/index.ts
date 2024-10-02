@@ -5,11 +5,6 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/',
-      name: 'home',
-      component: HomeView
-    },
-    {
       path: '/about',
       name: 'about',
       // route level code-splitting
@@ -19,8 +14,15 @@ const router = createRouter({
     },
 
     {
-      path: '/test',
+      path: '/home',
       name: 'home',
+      component: HomeView,
+      meta: { requiresAuth: true},
+    },
+
+    {
+      path: '/test',
+      name: 'test',
       component: () => import('../views/TestView.vue')
     },
   ]

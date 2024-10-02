@@ -1,23 +1,32 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
+import { Authenticator } from "@aws-amplify/ui-vue"
+import "@aws-amplify/ui-vue/styles.css"
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+  <authenticator>
+    <template v-slot="{ signOut }">
+      <header>
+        <button @click="signOut">Sign Out</button>
+        <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+        <div class="wrapper">
+          <HelloWorld />
 
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
-    </div>
-  </header>
+          <nav>
+            <RouterLink to="/home">Home</RouterLink>
+            <RouterLink to="/about">About</RouterLink>
+            <RouterLink to="/test">Test</RouterLink>
+          </nav>
+        </div>
+      </header>
 
-  <RouterView />
+      <RouterView />
+    </template>
+    
+  </authenticator>
 </template>
 
 <style scoped>
@@ -82,4 +91,5 @@ nav a:first-of-type {
     margin-top: 1rem;
   }
 }
+
 </style>
