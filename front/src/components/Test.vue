@@ -8,8 +8,8 @@ const username = ref(Cognito.getUserName())
 
 function getAPI () {
   ApiService.getHello()
-  .then((response: { data: { status: any; }; }) => {
-    this.result = response.data.status
+  .then((response: { data: { body: {message: any; }; }; }) => {
+    this.result = response.data.body.message
     console.log(this.result)
   })
 }
@@ -19,12 +19,22 @@ function getSession () {
 }
 
 function getDeteils () {
+  ApiService.getAllDetails()
+  .then((response: { data: { status: any; }; }) => {
+    this.result = response.data['details']
+    console.log(response.data)
+  })
+}
+
+/*
+function getDeteils () {
   ApiService.getDetails(username.value)
   .then((response: { data: { status: any; }; }) => {
     this.result = response.data['details']
     console.log(response.data)
   })
 }
+*/
 
 function postDeteil () {
   ApiService.postDetail(username.value)

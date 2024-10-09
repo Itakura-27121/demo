@@ -1,7 +1,7 @@
 services:
-  back:
+  account:
     build:
-      context: ./back
+      context: ./account
       dockerfile: Dockerfile
     command: 'sh /server/start.sh'
     expose:
@@ -9,7 +9,20 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./back:/server/
+      - ./account:/server/
+
+  detail:
+    build:
+      context: ./detail
+      dockerfile: Dockerfile
+    command: 'sh /server/start.sh'
+    expose:
+      - 8000
+    ports:
+      - "8001:8000"
+    volumes:
+      # comment
+      - ./detail:/server/
 
   front:
     build:
@@ -20,4 +33,4 @@ services:
       - ./front:/app/:cached
       - ./front/node_modules:/app/node_modules
     ports:
-      - "5173:5173"
+      - "80:80"

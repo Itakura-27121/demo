@@ -1,12 +1,17 @@
 import http from "@/http-common";
+import { HttpRequest } from "aws-sdk";
 
 class ApiService {
   getHello(): Promise<any> {
-    return http.get("/account/api/get/");
+    return http.get("/hello-world");
+  }
+
+  getAllDetails(): Promise<any> {
+    return http.get(`/details/`);
   }
 
   getDetails(username: string): Promise<any> {
-    return http.get(`/account/api/details/${username}`);
+    return http.get(`/details/${username}`);
   }
 
   postDetail(username: string): Promise<any> {
@@ -16,7 +21,7 @@ class ApiService {
       'price': 1500,
       'created_by': username,
     }
-    return http.post(`/account/api/details/${username}`, data);
+    return http.post(`/details/${username}`, data);
   }
 
   create(data: any): Promise<any> {
