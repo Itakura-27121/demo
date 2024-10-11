@@ -24,6 +24,13 @@ services:
       # comment
       - ./detail:/server/
 
+  lambda_test_1:
+    build:
+      context: ./lambda_test_1
+      dockerfile: Dockerfile
+    ports:
+      - "9000:8080"
+
   front:
     build:
       context: ./front
