@@ -12,6 +12,7 @@ const apiClient = AxiosInstance.create({
   baseURL: "https://hldxydmwv1.execute-api.ap-northeast-1.amazonaws.com/dev/",
   // リクエストヘッダ
   headers: {
+    "Access-Control-Allow-Origin": "*",
     "Content-type": "application/json",
     "Authorization": token,
     "Username": username,

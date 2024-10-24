@@ -4,7 +4,6 @@ WORKDIR /app
 
 COPY ./package.json /app/
 
-# comment
 RUN apt update \
     && yarn
 

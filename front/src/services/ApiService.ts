@@ -6,12 +6,8 @@ class ApiService {
     return http.get("/hello-world");
   }
 
-  getAllDetails(): Promise<any> {
+  getDetails(): Promise<any> {
     return http.get(`/details/`);
-  }
-
-  getDetails(username: string): Promise<any> {
-    return http.get(`/details/${username}`);
   }
 
   postDetail(username: string): Promise<any> {

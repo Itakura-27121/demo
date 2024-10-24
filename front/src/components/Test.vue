@@ -19,22 +19,12 @@ function getSession () {
 }
 
 function getDeteils () {
-  ApiService.getAllDetails()
+  ApiService.getDetails()
   .then((response: { data: { status: any; }; }) => {
-    this.result = response.data['details']
+    this.result = response.data['body']['details']
     console.log(response.data)
   })
 }
-
-/*
-function getDeteils () {
-  ApiService.getDetails(username.value)
-  .then((response: { data: { status: any; }; }) => {
-    this.result = response.data['details']
-    console.log(response.data)
-  })
-}
-*/
 
 function postDeteil () {
   ApiService.postDetail(username.value)

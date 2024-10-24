@@ -8,6 +8,7 @@ const username = ref(Cognito.getUserName())
 <template>
   <div class="greetings">
     <h3>Welcome {{ username }}</h3>
+    <h4>Version 1.1</h4>
   </div>
 </template>
 
